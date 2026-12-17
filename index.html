@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="icon" type="image/svg+xml" href="assets/AIFlow.svg">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="AI Flow: Unified Token Streams for Integrated Video Reconstruction and Understanding">
+
+
+    <title>IEEE ICME 2027 Special Session on AI Flow</title>
+
+    <!-- Consolidated CSS (loads Bootstrap, fonts, theme) -->
+    <link href="./assets/combined.css" rel="stylesheet" type="text/css">
+    <style>
+        .navbar>.container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .navbar .navbar-header {
+            display: flex;
+            align-items: center;
+            flex: 0 0 auto;
+        }
+
+        .navbar .navbar-brand {
+            display: inline-flex;
+            align-items: center;
+            padding: 15px 0;
+            margin-right: 24px;
+            white-space: nowrap;
+            font-size: 22px;
+            line-height: 1.2;
+            color: #fff;
+        }
+
+        .navbar .navbar-collapse {
+            width: auto !important;
+            flex: 1 1 auto;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .navbar .navbar-nav {
+            float: none;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            width: 100%;
+            flex-wrap: nowrap;
+        }
+
+        .navbar .navbar-nav>li {
+            float: none;
+            white-space: nowrap;
+        }
+
+        .navbar .navbar-nav>li>a {
+            transform: none !important;
+            transition: color 0.3s ease !important;
+        }
+
+        .navbar .navbar-nav>li>a:hover,
+        .navbar .navbar-nav>li>a:focus {
+            transform: none !important;
+            font-size: inherit !important;
+        }
+
+        .navbar .navbar-nav>li:last-child>a {
+            padding-right: 0 !important;
+        }
+
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .navbar>.container {
+                gap: 10px;
+                width: 100%;
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .navbar .navbar-brand {
+                font-size: 16px;
+                margin-right: 10px;
+            }
+
+            .navbar .navbar-nav>li>a {
+                padding-left: 8px !important;
+                padding-right: 8px !important;
+                font-size: 13px !important;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .navbar>.container {
+                display: block;
+            }
+
+            .navbar .navbar-brand {
+                white-space: normal;
+                margin-right: 0;
+                padding-right: 15px;
+            }
+
+            .navbar .navbar-collapse {
+                width: 100% !important;
+            }
+
+            .navbar .navbar-nav {
+                display: block;
+            }
+        }
+    </style>
+
+</head>
+
+<body id="page-top" class="index">
+    <!-- Navigation -->
+    <nav class="navbar navbar-default navbar-fixed-top navbar-shrink">
+        <div class="container">
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header page-scroll">
+                <button type="button" class="navbar-toggle" data-toggle="collapse"
+                    data-target="#bs-example-navbar-collapse-1">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+
+                <a class="navbar-brand page-scroll" href="#page-top">IEEE ICME 2027 Special Session on AI Flow</a>
+            </div>
+
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav navbar-right">
+                    <li class="hidden active">
+                        <a href="#page-top"></a>
+                    </li>
+
+                    <li>
+                        <a class="page-scroll" href="#introduction">About</a>
+                    </li>
+
+
+
+
+                    <li>
+                        <a class="page-scroll" href="#organization">Organizers</a>
+                    </li>
+
+
+                    <li>
+                        <a class="page-scroll" href="#call">Call for
+                            Papers</a>
+                    </li>
+
+                    <!-- PC 区启用后取消下面这行的注释
+                    <li>
+                        <a class="page-scroll" href="#Members">Program Committee</a>
+                    </li>
+                    -->
+                    <li>
+                        <a class="page-scroll" href="#program">Schedule</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <style>
+            header {
+                background-image: url(assets/bg2.jpg);
+                background-size: cover;
+                /* Anchor the crop to the upper part of the photo so the twin-tower tops stay visible
+                   (image is 4048x2277, tower tops at ~15% from the top; header band is ~4:1) */
+                background-position: center 12%;
+                background-repeat: no-repeat;
+                background-color: #0b1020;
+                width: 100vw;
+                max-width: 100vw;
+                color: #fff;
+                text-align: center;
+                padding: 20px 0;
+                position: relative;
+                overflow: hidden;
+            }
+
+            /* Add a dark overlay to improve text readability */
+            header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.4);
+                /* Semi-transparent dark overlay */
+                z-index: 1;
+            }
+
+            .container {
+                position: relative;
+                z-index: 2;
+                /* Place content above the overlay */
+            }
+
+            .intro-heading,
+            .intro-lead-in {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+
+            .intro-heading {
+                color: white;
+                font-size: 3.5em;
+                font-weight: bold;
+                margin-bottom: 20px;
+                letter-spacing: 1px;
+            }
+
+            .intro-lead-in {
+                font-size: 1.8em;
+                color: white;
+                margin-bottom: 15px;
+            }
+
+            header {
+                padding: 0px 0 0px 0;
+                /* Increase top padding */
+            }
+
+            .buttons {
+                margin-top: 0px;
+                position: relative;
+                z-index: 3;
+                /* Ensure button stays above overlay */
+            }
+
+            .btn {
+                margin: 15px 5px;
+                padding: 12px 24px;
+                color: #fff;
+                background-color: rgba(255, 255, 255, 0.15);
+                border: 2px solid rgba(255, 255, 255, 0.8);
+                border-radius: 5px;
+                text-decoration: none;
+                transition: all 0.3s ease;
+                display: inline-block;
+                backdrop-filter: blur(5px);
+            }
+
+            .btn:hover {
+                background-color: rgba(255, 255, 255, 0.3);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            }
+
+            section {
+                position: relative;
+                padding: 0 0 40px;
+                margin: 0;
+            }
+
+            :root {
+                --section-inner-max-width: 1200px;
+                --section-inner-padding-y: 40px;
+                --section-inner-padding-x: 20px;
+                --section-heading-gap: 24px;
+                --section-heading-top-space: 40px;
+                --body-font-size: 1.1em;
+                --body-line-height: 1.8;
+            }
+
+            .overview-section {
+                max-width: var(--section-inner-max-width);
+                margin: 0 auto;
+                padding: 0 var(--section-inner-padding-x) var(--section-inner-padding-y);
+            }
+
+            /* Unified body typography for all sections (based on Call for Papers) */
+            .section-body,
+            .section-body p,
+            .section-body li,
+            .section-body .text-muted,
+            .section-body .affiliation {
+                font-size: var(--body-font-size);
+                line-height: var(--body-line-height);
+            }
+
+            section>.container,
+            #program>#container,
+            #Members>.container {
+                max-width: var(--section-inner-max-width);
+                margin: 0 auto;
+                padding: 0 var(--section-inner-padding-x) var(--section-inner-padding-y);
+            }
+
+            /* Add horizontal line between sections */
+            section:not(:last-child)::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0%;
+                right: 0%;
+                height: 1px;
+                background: #e0e0e0;
+            }
+
+            /* Reduce space between section heading and content */
+            .section-heading {
+                text-align: center;
+                margin: var(--section-heading-top-space) 0 var(--section-heading-gap) !important;
+                padding-top: 30px;
+                padding-bottom: 30px;
+            }
+
+            /* Adjust spacing in specific sections */
+            #introduction,
+            #call,
+            #program,
+            #organization,
+            #Members {
+                padding-bottom: 40px;
+            }
+        </style>
+        <div class="container overview-section">
+            <div class="intro-text">
+                <div class="intro-heading">
+                    <div>IEEE ICME 2027 Special Session on AI Flow:</div>
+                    <div>Unified Token Streams for Integrated Video Reconstruction and Understanding</div>
+                </div>
+                <div class="intro-lead-in">July 13&ndash;17, 2027 &middot; Xiamen, China</div>
+                <!-- ICME 2027 official dates: July 13-17, 2027, Xiamen. Our special session dates are TBD within this window. -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Introduction Section -->
+    <section id="introduction">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 ">
+                    <h2 class="section-heading">About</h2>
+                    <!--h3 class="section-subheading text-muted">Lorem ipsum dolor sit amet consectetur.</h3-->
+                </div>
+            </div>
+            <div class="row text-justify section-body">
+                <style>
+                    .overview-section .intro-text {
+                        color: #444;
+                        margin-bottom: 40px;
+                    }
+                </style>
+                <div>
+                    <div class="intro-text">
+                        <p>
+                            Recent advances in large generative models have opened new possibilities for ubiquitous
+                            intelligence while raising challenges for efficient video transmission and processing over
+                            resource-constrained networks. AI Flow unifies artificial intelligence, communications, and
+                            networking to address these challenges across device-edge-cloud networks. By shifting from
+                            conventional bit-stream transmission to unified token streams, AI Flow bridges Shannon and
+                            Weaver’s three levels of communication, from the symbol level (Level A) through the semantic
+                            level (Level B) to the effectiveness level (Level C). Meanwhile, grounded in the Law of
+                            Information Capacity, the Law of Familial Models, and the Law of Multi-model Collaboration,
+                            AI Flow integrates key technologies including generative transmission, familial models, and
+                            distributed connective intelligence to further improve the efficiency of video reconstruction
+                            and understanding. In particular, AI Flow enables integrated video reconstruction and
+                            understanding by using the same transmitted tokens to reconstruct video for human perception
+                            and to perform video understanding directly in the token domain. This unified approach
+                            motivates the study of tradeoffs among communication rate, computational cost, video
+                            reconstruction quality, and understanding performance. Therefore, this special session brings
+                            together the multimedia, communications, and AI communities to explore the principles and
+                            technologies of unified token streams for integrated video reconstruction and understanding.
+                            Complementing the main ICME technical program, the session emphasizes unified video token
+                            representations, video generative transmission, token-domain video understanding, and
+                            collaborative inference, with the aim of enabling scalable, low-latency video services across
+                            future communication networks.
+                        </p>
+                    </div>
+
+                    <div style="margin-top: 16px;">
+                        <p style="margin-bottom: 0;">
+                            Stay connected: follow our <a href="https://mp.weixin.qq.com/s/QrFAmGjQvHmgEgX9En4MjQ"
+                                target="_blank">WeChat Official Account</a> for the latest news, check out <a
+                                href="https://github.com/TeleAI-AI-Flow" target="_blank"
+                                rel="noopener noreferrer">our GitHub repos</a>, and explore <a
+                                href="https://huggingface.co/TeleAI-AI-Flow" target="_blank"
+                                rel="noopener noreferrer">our models</a> on Hugging Face.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- call for papers -->
+    <!-- <section id="call" class="bg-mid-gray"> -->
+    <section id="organization">
+        <div class="container overview-section">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2 class="section-heading">Session Organizers</h2>
+                </div>
+            </div>
+            <style>
+                .organizer-bio {
+                    display: flex;
+                    align-items: flex-start;
+                    margin-bottom: 40px;
+                    text-align: left;
+                    background: #f8f9fa;
+                    border-radius: 12px;
+                    padding: 25px;
+                }
+
+                .organizer-bio img {
+                    width: 150px;
+                    height: 150px;
+                    margin-right: 30px;
+                    flex-shrink: 0;
+                    border-radius: 50%;
+                }
+
+                .organizer-bio .bio-text {
+                    flex-grow: 1;
+                }
+
+                .organizer-bio h4 {
+                    margin-top: 0;
+                    margin-bottom: 5px;
+                    color: #2c5282;
+                    font-size: 1.5em;
+                }
+
+                .organizer-bio .affiliation {
+                    font-style: italic;
+                    color: #666;
+                    margin-bottom: 15px;
+                    font-size: 1.1em;
+                }
+
+                .organizer-bio p {
+                    color: #444;
+                    margin-bottom: 0;
+                }
+
+                @media (max-width: 768px) {
+                    .organizer-bio {
+                        flex-direction: column;
+                        align-items: center;
+                        text-align: center;
+                    }
+
+                    .organizer-bio img {
+                        margin-right: 0;
+                        margin-bottom: 20px;
+                    }
+                }
+            </style>
+
+            <div class="section-body">
+                <div class="organizer-bio">
+                    <img src="./assets/lxl.png" class="img-responsive img-circle" alt="Xuelong Li"
+                        onerror="this.src='./img/default-avatar.png';">
+                    <div class="bio-text">
+                        <h4>Prof. Xuelong Li</h4>
+                        <div class="affiliation">Institute of Artificial Intelligence (TeleAI), China Telecom, China,
+                            (xuelong_li@ieee.org)</div>
+                        <p>Xuelong Li (IEEE Fellow) is the CTO and Chief Scientist of China Telecom (Fortune Global
+                            500), where he founded the Institute of Artificial Intelligence (TeleAI) of China Telecom.
+                            He is also a “National Distinguished Expert” and a full professor with the Northwestern
+                            Polytechnical University, where he founded the School of Artificial Intelligence, Optics and
+                            Electronics (iOPEN), and the Key Laboratory of Intelligent Interaction and Applications of
+                            the Ministry of Industry and Information Technology of China. Before this, he was a full
+                            professor with the Chinese Academy of Sciences, a Reader in Cognitive Computing with The
+                            University of London, U.K., and a Lecturer in Computer Science at The University of Ulster,
+                            U.K. His papers were cited 100,000+ times by researchers from 2,000+ institutes in 90+
+                            countries. He is a guest editor of 15 special issues, and an editor of academic journals,
+                            including Pattern Recognition (Elsevier)(as an Associate Editor-in-Chief), IEEE Trans. on
+                            Image Processing, and ACM Trans. on Knowledge Discovery from Data, etc. He has been a chair
+                            of conferences for 80+ times, e.g., recently a workshop chair of IEEE GLOBECOM 2026, a
+                            special session chair of IEEE ICASSP 2027, a sponsorship chair of AAAI, a PC chair of IEEE
+                            ICME, etc., and he was/is a PC member for 400+ times.</p>
+                    </div>
+                </div>
+
+                <div class="organizer-bio">
+                    <img src="./assets/JunZhang-.jpg" class="img-responsive img-circle" alt="Jun Zhang">
+                    <div class="bio-text">
+                        <h4>Prof. Jun Zhang</h4>
+                        <div class="affiliation">Hong Kong University of Science and Technology, Hong Kong, China,
+                            (eejzhang@ust.hk)</div>
+                        <p>Jun Zhang (IEEE Fellow) received the Ph.D. degree in Electrical and Computer Engineering from
+                            the University of Texas at Austin in 2009. He is a Professor in the Department of Electronic
+                            and Computer Engineering at the Hong Kong University of Science and Technology. He is an
+                            IEEE Fellow and was an IEEE ComSoc Distinguished Lecturer (2023-2024). His research
+                            interests include mobile edge computing, edge AI, and cooperative AI. Prof. Zhang
+                            co-authored/co-edited five books including “Fundamentals of LTE” (Prentice-Hall, 2010). He
+                            is a co-recipient of several best paper awards, including the 2025 IEEE Communications
+                            Society Katherine Johnson Young Author Best Paper Award, the 2021 Best Survey Paper Award of
+                            the IEEE Communications Society, etc. He is currently an Area Editor of IEEE Transactions on
+                            Wireless Communications (leading the area of Machine Learning and Artificial Intelligence)
+                            and IEEE Transactions on Machine Learning in Communications and Networking (leading the area
+                            of Distributed Learning and AI at the Network Edge). He served as a symposium co-chair for
+                            IEEE Wireless Communications and Networking Conference (WCNC) 2011 and 2026, IEEE
+                            International Conference on Communications (ICC) 2021, a workshop chair for IEEE Global
+                            Communications Conference (GLOBECOM) 2026, and a TPC co-chair for the IEEE Hong Kong 6G
+                            Wireless Summit 2023, 2024.</p>
+                    </div>
+                </div>
+
+                <div class="organizer-bio">
+                    <img src="./assets/SJW.png" class="img-responsive img-circle" alt="Jiawei Shao"
+                        onerror="this.src='./img/default-avatar.png';">
+                    <div class="bio-text">
+                        <h4>Prof. Jiawei Shao</h4>
+                        <div class="affiliation">Institute of Artificial Intelligence (TeleAI), China Telecom, China,
+                            (shaojw2@chinatelecom.cn)</div>
+                        <p>Jiawei Shao is currently a research scientist at the Institute of Artificial Intelligence
+                            (TeleAI), China Telecom, and is jointly appointed as a professor at Northwestern
+                            Polytechnical University. He is a principal investigator leading the AI Flow group. His
+                            research focuses on a wide range of topics, including large language models, edge AI,
+                            generative AI, and agentic AI. He received his Ph.D. from the Hong Kong University of
+                            Science and Technology (HKUST). He is a recipient of several awards, including the IEEE
+                            Communications Society Katherine Johnson Young Author Best Paper Award and the HKUST SENG
+                            PhD Research Excellence Award. He has published more than 40 research papers in top-tier
+                            journals and conferences, including Nature Communications and Nature Machine Intelligence.
+                            He is selected for inclusion in the World’s Top 2% Scientists list for single-year impact in
+                            2024. He has been a guest editor of 2 special issues and a reviewer for top-tier
+                            journals/conferences, including IEEE International Symposium on Information Theory (ISIT),
+                            IEEE Journal on Selected Areas in Communications (JSAC), IEEE Transactions on Wireless
+                            Communications (TWC), Annual Conference on Neural Information Processing Systems (NeurIPS),
+                            and International Conference on Machine Learning (ICML). He helped organize the IEEE Hong
+                            Kong 6G Summit. He served as a workshop chair for IEEE Global Communications Conference
+                            (GLOBECOM) 2026 and a special session chair for IEEE International Conference on Acoustics,
+                            Speech, and Signal Processing (ICASSP) 2027.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="call">
+        <style>
+            #call .intro-text {
+                color: #444;
+                margin-bottom: 24px;
+            }
+
+            #call .call-subtitle {
+                font-family: 'Georgia', serif;
+                font-size: 2.5rem;
+                margin-bottom: 1.5rem;
+                color: #2c5282;
+                font-weight: 600;
+            }
+
+            #call .call-list {
+                width: 100%;
+                color: #444;
+                padding-left: 22px;
+                margin-bottom: 24px;
+            }
+
+            #call .call-list li {
+                margin-bottom: 0.35rem;
+            }
+        </style>
+        <div class="container overview-section">
+
+            <div class="row">
+                <div class="col-lg-12 ">
+                    <h2 class="section-heading">Call for Papers</h2>
+
+                    <div class="row text-justify">
+                        <div class="col-md-12 section-body">
+
+
+
+                            <div>
+                                <h1 class="call-subtitle">Important Dates</h1>
+                                <ul class="call-list">
+                                    <li>
+                                        <span style="font-weight: bold;">Special Session paper submission deadline:</span>
+                                        30 December 2026, Anywhere on Earth (AoE)
+                                    </li>
+                                    <li>
+                                        <span style="font-weight: bold;">Author rebuttal period:</span>
+                                        26 February &ndash; 4 March 2027
+                                    </li>
+                                    <li>
+                                        <span style="font-weight: bold;">Paper acceptance notification:</span>
+                                        24 March 2027
+                                    </li>
+                                    <li>
+                                        <span style="font-weight: bold;">Camera-ready paper and author registration deadline:</span>
+                                        10 May 2027
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h1 class="call-subtitle">Submission Guidelines</h1>
+                                <p class="intro-text">
+                                    Submit via Microsoft CMT at
+                                    <a href="https://cmt3.research.microsoft.com/IEEEICME2027" target="_blank"
+                                        rel="noopener noreferrer">https://cmt3.research.microsoft.com/IEEEICME2027</a>.<br>
+                                    Follow the ICME 2027 author instructions and use the official paper template.
+                                </p>
+                            </div>
+
+                            <div>
+                                <h1 class="call-subtitle">Scope and Topics of Interest</h1>
+                                <p class="intro-text">
+                                    This special session invites papers on the foundations, technologies, and applications
+                                    of AI Flow, focusing on unified token streams for integrated video reconstruction and
+                                    understanding across device-edge-cloud networks. We welcome contributions that
+                                    investigate how the same transmitted tokens can support video reconstruction for human
+                                    perception and direct token-domain understanding for machine intelligence. The special
+                                    session covers theoretical analyses, algorithmic advances, and practical systems
+                                    involving generative transmission, familial models, and distributed connective
+                                    intelligence, with an emphasis on communication efficiency, reconstruction quality,
+                                    and task performance. Topics of interest include, but are not limited to:
+                                </p>
+                                <ul class="call-list">
+                                    <li>Theoretical laws and information-theoretic limits of AI Flow for video reconstruction and understanding</li>
+                                    <li>Unified video token representations for human perception and machine intelligence</li>
+                                    <li>Generative video coding, ultra-low bitrate transmission, and reconstruction from compact token streams</li>
+                                    <li>Video recognition, retrieval, and temporal reasoning in the token domain</li>
+                                    <li>Cooperative inference methods across the device-edge-cloud architecture</li>
+                                    <li>Correlation between compression and intelligence for large foundation models</li>
+                                    <li>Generative model-assisted ultra-low bitrate transmission for multimodal data</li>
+                                    <li>Task-oriented communications for cooperative inference of large foundation models</li>
+                                    <li>Multi-agent systems and ensemble learning for large foundation models</li>
+                                    <li>Resource allocation and coordination for the device-edge-cloud architecture</li>
+                                    <li>Effective communication protocols for cooperative inference and ensemble learning</li>
+                                    <li>Privacy and security assurance in distributed large foundation models</li>
+                                    <li>Case studies and practical implementations of the device-edge-cloud cooperation</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== Technical Program Committee 模板（ICME 2027 暂无 PC，名单确定后取消注释） =====
+    <section id="Members">
+        <style>
+            #Members .text-muted {
+                color: #666;
+                text-align: center;
+                font-style: italic;
+                margin: 1rem 0 2rem;
+            }
+
+            #Members .members-grid {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(180px, 1fr));
+                gap: 20px;
+                max-width: 1000px;
+                margin: 0 auto;
+                padding: 0;
+            }
+
+            #Members .member-card-link {
+                display: block;
+                color: inherit;
+                text-decoration: none;
+            }
+
+            #Members .team-member {
+                text-align: center;
+                border-radius: 12px;
+                padding: 12px;
+                transition: transform 0.25s ease, box-shadow 0.25s ease;
+            }
+
+            #Members .member-card-link:hover .team-member,
+            #Members .member-card-link:focus .team-member {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            }
+
+            #Members .team-member img {
+                width: 150px;
+                height: 150px;
+                margin: 0 auto;
+            }
+
+            @media (max-width: 900px) {
+                #Members .members-grid {
+                    grid-template-columns: repeat(2, minmax(180px, 1fr));
+                }
+            }
+
+            @media (max-width: 560px) {
+                #Members .members-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+        <div class="container overview-section section-body">
+            <div class="row">
+                <div class="row">
+                    <div class="col-lg-12 ">
+                        <h2 class="section-heading text-center">Technical Program Committee Members</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="members-grid">
+                <a class="member-card-link" href="[homepage]" target="_blank" rel="noopener noreferrer">
+                    <div class="team-member">
+                        <img src="./assets/[photo.jpg]" class="img-responsive img-circle"
+                            onerror="this.src='./img/default-avatar.png';">
+                        <h4>[Full Name]</h4>
+                        <p class="text-muted">[Affiliation]</p>
+                    </div>
+                </a>
+                <a class="member-card-link" href="[homepage]" target="_blank" rel="noopener noreferrer">
+                    <div class="team-member">
+                        <img src="./assets/[photo.jpg]" class="img-responsive img-circle"
+                            onerror="this.src='./img/default-avatar.png';">
+                        <h4>[Full Name]</h4>
+                        <p class="text-muted">[Affiliation]</p>
+                    </div>
+                </a>
+                <a class="member-card-link" href="[homepage]" target="_blank" rel="noopener noreferrer">
+                    <div class="team-member">
+                        <img src="./assets/[photo.jpg]" class="img-responsive img-circle"
+                            onerror="this.src='./img/default-avatar.png';">
+                        <h4>[Full Name]</h4>
+                        <p class="text-muted">[Affiliation]</p>
+                    </div>
+                </a>
+                <a class="member-card-link" href="[homepage]" target="_blank" rel="noopener noreferrer">
+                    <div class="team-member">
+                        <img src="./assets/[photo.jpg]" class="img-responsive img-circle"
+                            onerror="this.src='./img/default-avatar.png';">
+                        <h4>[Full Name]</h4>
+                        <p class="text-muted">[Affiliation]</p>
+                    </div>
+                </a>
+                注 1：无个人主页/照片的成员，把外层 <a class="member-card-link"> 去掉，只留 <div class="team-member"> 卡片。
+                注 2：网格每行 4 个，末尾可用空卡片 <div class="team-member"></div> 补齐。
+            </div>
+        </div>
+    </section>
+    ===== Technical Program Committee 模板结束 ===== -->
+
+    
+    <!-- Program Section -->
+    <section id="program">
+        <style>
+            /* Scope all styles to the program section */
+            #program {
+                color: #333;
+            }
+
+            #program .section-heading {
+                text-align: center;
+                color: #333;
+            }
+
+            #program .text-muted {
+                color: #666;
+                text-align: center;
+                font-style: italic;
+                margin: 1rem 0 2rem;
+            }
+
+
+
+            #program h3 {
+                color: #2c5282;
+                margin: 2rem 0 1rem;
+            }
+
+            #program .table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 1rem 0 2rem;
+            }
+
+            #program .table td {
+                padding: 12px 15px;
+                border: 1px solid #ddd;
+            }
+
+            #program .table tr:nth-child(even) {
+                background-color: #f8f9fa;
+            }
+
+            /* Special session highlights */
+            #program .table tr:has(td:contains("Break")) {
+                background-color: #ebf4ff;
+            }
+
+            #program .table tr:has(td:contains("Poster Session")) {
+                background-color: #f0fff4;
+            }
+
+            /* Time column */
+            #program .table td:first-child {
+                width: 140px;
+                font-weight: 500;
+                color: #2d3748;
+            }
+
+            #program .centered {
+                margin: 0 auto;
+            }
+        </style>
+        <div id="container" class="overview-section section-body">
+
+            <h2 class="section-heading">Schedule</h2>
+            <p class="text-muted">TBD</p>
+        </div>
+    </section>
+
+    <!-- jQuery -->
+    <script src="./assets/jquery.js"></script>
+
+    <!-- Bootstrap Core JavaScript -->
+    <script src="./assets/bootstrap.min.js"></script>
+
+    <!-- Plugin JavaScript -->
+    <script src="./assets/jquery.easing.min.js"></script>
+    <script src="./assets/classie.js"></script>
+    <script src="./assets/cbpAnimatedHeader.js"></script>
+
+    <!-- Custom Theme JavaScript -->
+    <script src="./assets/agency.js"></script>
+
+</body>
+
+</html>

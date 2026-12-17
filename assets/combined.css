@@ -1,0 +1,15 @@
+/* Combined CSS loader
+   This file consolidates the original multiple <link> tags into a single stylesheet
+   reference. It uses CSS @import to preserve the original files and load order
+   while keeping one <link> in the HTML. Files are expected to live alongside
+   this file in the same `assets/` directory.
+*/
+@charset "UTF-8";
+
+/* Load Bootstrap first (base layout & utilities) */
+@import url('bootstrap.min.css');
+
+/* Site theme and overrides */
+@import url('agency.css');
+
+/* End of combined loader */
